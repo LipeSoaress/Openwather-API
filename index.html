@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo - OpenWeather</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌤️ Previsão do Tempo</h1>
+            <p>Dados em tempo real fornecidos pela OpenWeather API</p>
+        </header>
+
+        <!-- API Key Setup -->
+        <div id="apiKeySetup" class="api-key-setup">
+            <div class="setup-card">
+                <h2>🔑 Configuração da API</h2>
+                <p>Para usar este aplicativo, você precisa de uma chave da API OpenWeather.</p>
+                <div class="setup-steps">
+                    <ol>
+                        <li>Acesse <a href="https://openweathermap.org/api" target="_blank">OpenWeather API</a></li>
+                        <li>Crie uma conta gratuita</li>
+                        <li>Obtenha sua chave de API</li>
+                        <li>Cole a chave no campo abaixo</li>
+                    </ol>
+                </div>
+                <div class="api-input-group">
+                    <input 
+                        type="text" 
+                        id="apiKeyInput" 
+                        placeholder="Cole sua chave de API aqui"
+                        autocomplete="off"
+                    >
+                    <button id="saveApiKey" class="save-btn">💾 Salvar</button>
+                </div>
+                <p class="demo-note">
+                    <strong>Modo Demo:</strong> Você pode usar o aplicativo sem API key para ver dados simulados.
+                    <button id="useDemoMode" class="demo-btn">🎭 Usar Modo Demo</button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="main-app hidden">
+            <!-- Search Form -->
+            <div class="search-section">
+                <form id="searchForm" class="search-form">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Digite o nome da cidade (ex: São Paulo, London, New York )"
+                        required
+                    >
+                    <button type="submit" id="searchBtn">
+                        <span id="searchText">🔍 Buscar</span>
+                        <span id="loadingText" class="hidden">⏳ Carregando...</span>
+                    </button>
+                </form>
+                <div class="api-status">
+                    <span id="apiStatus" class="status-demo">🎭 Modo Demo</span>
+                    <button id="changeApiKey" class="change-api-btn">🔑 Alterar API Key</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden">
+                <p>❌ Erro ao buscar dados do tempo. Tente novamente.</p>
+            </div>
+
+            <!-- Weather Data -->
+            <div id="weatherData" class="weather-data hidden">
+                <!-- Current Weather -->
+                <div class="current-weather">
+                    <div class="weather-header">
+                        <h2 id="cityName">📍 Cidade</h2>
+                        <p id="dateTime">Data e Hora</p>
+                        <p id="coordinates" class="coordinates">Coordenadas</p>
+                    </div>
+                    
+                    <div class="weather-main">
+                        <div class="temperature-section">
+                            <div class="weather-icon-container">
+                                <img id="weatherIcon" src="" alt="Weather Icon" class="weather-icon">
+                            </div>
+                            <div class="temp-info">
+                                <span id="temperature">--°C</span>
+                                <span id="description">Carregando...</span>
+                                <span id="feelsLike" class="feels-like">Sensação térmica: --°C</span>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span class="icon">💧</span>
+                                <div>
+                                    <span id="humidity">--%</span>
+                                    <small>Umidade</small>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="icon">💨</span>
+                                <div>
+                                    <span id="windSpeed">-- m/s</span>
+                                    <small>Velocidade do Vento</small>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="icon">🧭</span>
+                                <div>
+                                    <span id="windDirection">--°</span>
+                                    <small>Direção do Vento</small>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="icon">☁️</span>
+                                <div>
+                                    <span id="cloudiness">--%</span>
+                                    <small>Nebulosidade</small>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="icon">🌡️</span>
+                                <div>
+                                    <span id="pressure">-- hPa</span>
+                                    <small>Pressão</small>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="icon">👁️</span>
+                                <div>
+                                    <span id="visibility">-- km</span>
+                                    <small>Visibilidade</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="additional-info">
+                        <div class="info-item">
+                            <span>🌅 Nascer do sol:</span>
+                            <span id="sunrise">--:--</span>
+                        </div>
+                        <div class="info-item">
+                            <span>🌇 Pôr do sol:</span>
+                            <span id="sunset">--:--</span>
+                        </div>
+                        <div class="info-item">
+                            <span>🌡️ Temp. Mín:</span>
+                            <span id="tempMin">--°C</span>
+                        </div>
+                        <div class="info-item">
+                            <span>🌡️ Temp. Máx:</span>
+                            <span id="tempMax">--°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3>📅 Previsão de 5 Dias</h3>
+                    <div id="forecastContainer" class="forecast-container">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dados fornecidos pela <a href="https://openweathermap.org/" target="_blank">OpenWeather API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
